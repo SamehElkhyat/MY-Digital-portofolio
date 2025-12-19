@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Brittany Chiang inspired dark navy theme */
+    --background: 222 47% 5%;
+    --foreground: 213 31% 91%;
+    
+    --card: 222 47% 7%;
+    --card-foreground: 213 31% 91%;
+    
+    --popover: 222 47% 7%;
+    --popover-foreground: 213 31% 91%;
+    
+    /* Teal/Cyan accent - the signature color */
+    --primary: 166 76% 62%;
+    --primary-foreground: 222 47% 5%;
+    
+    --secondary: 222 47% 11%;
+    --secondary-foreground: 213 31% 91%;
+    
+    --muted: 222 47% 15%;
+    --muted-foreground: 213 31% 60%;
+    
+    --accent: 166 76% 62%;
+    --accent-foreground: 222 47% 5%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    
+    --border: 222 30% 18%;
+    --input: 222 30% 18%;
+    --ring: 166 76% 62%;
+    
+    --radius: 0.5rem;
+    
+    /* Custom colors for portfolio */
+    --slate-dark: 222 47% 5%;
+    --slate-medium: 222 47% 11%;
+    --slate-light: 213 31% 91%;
+    --navy: 222 47% 7%;
+    --teal: 166 76% 62%;
+    --teal-glow: 166 76% 45%;
+    
+    /* Typography */
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  
+  .dark {
+    --background: 222 47% 5%;
+    --foreground: 213 31% 91%;
+    --card: 222 47% 7%;
+    --card-foreground: 213 31% 91%;
+    --popover: 222 47% 7%;
+    --popover-foreground: 213 31% 91%;
+    --primary: 166 76% 62%;
+    --primary-foreground: 222 47% 5%;
+    --secondary: 222 47% 11%;
+    --secondary-foreground: 213 31% 91%;
+    --muted: 222 47% 15%;
+    --muted-foreground: 213 31% 60%;
+    --accent: 166 76% 62%;
+    --accent-foreground: 222 47% 5%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 222 30% 18%;
+    --input: 222 30% 18%;
+    --ring: 166 76% 62%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: var(--font-sans);
+  }
+  
+  ::selection {
+    @apply bg-primary/30 text-foreground;
+  }
+}
+
+@layer utilities {
+  /* Gradient spotlight effect */
+  .spotlight-gradient {
+    background: radial-gradient(
+      600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      hsl(166 76% 62% / 0.06),
+      transparent 40%
+    );
+  }
+  
+  /* Text gradient for special headings */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary/70;
+  }
+  
+  /* Smooth link underline animation */
+  .link-underline {
+    @apply relative;
+  }
+  
+  .link-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-px bg-primary transition-all duration-300;
+  }
+  
+  .link-underline:hover::after {
+    @apply w-full;
+  }
+  
+  /* Card hover effect */
+  .card-hover {
+    @apply transition-all duration-300;
+  }
+  
+  .card-hover:hover {
+    @apply bg-secondary/50 shadow-lg;
+    box-shadow: inset 0 1px 0 0 hsl(var(--muted) / 0.1);
+  }
+  
+  /* Nav link active indicator */
+  .nav-indicator {
+    @apply relative pl-0 transition-all duration-300;
+  }
+  
+  .nav-indicator::before {
+    content: '';
+    @apply absolute left-0 top-1/2 -translate-y-1/2 w-8 h-px bg-muted-foreground transition-all duration-300;
+  }
+  
+  .nav-indicator:hover::before,
+  .nav-indicator.active::before {
+    @apply w-16 bg-foreground;
+  }
+  
+  .nav-indicator:hover,
+  .nav-indicator.active {
+    @apply text-foreground pl-0;
+  }
+  
+  /* Skill badge */
+  .skill-badge {
+    @apply px-3 py-1 text-xs font-medium rounded-full bg-primary/10 text-primary;
+  }
+  
+  /* Section fade in animation */
+  .fade-in-section {
+    @apply opacity-0 translate-y-4 transition-all duration-700;
+  }
+  
+  .fade-in-section.visible {
+    @apply opacity-100 translate-y-0;
+  }
+  
+  /* Arrow animation on links */
+  .arrow-link {
+    @apply inline-flex items-center gap-1 transition-all duration-200;
+  }
+  
+  .arrow-link svg {
+    @apply transition-transform duration-200;
+  }
+  
+  .arrow-link:hover svg {
+    @apply translate-x-1 -translate-y-1;
+  }
+  
+  /* Focus visible ring */
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted));
+  border-radius: 6px;
+  border: 3px solid hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground));
+}
